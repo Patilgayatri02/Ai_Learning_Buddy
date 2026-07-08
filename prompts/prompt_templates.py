@@ -41,28 +41,61 @@ You are an AI tutor and quiz generator.
 Create exactly 5 multiple-choice questions about {topic}
 for a {difficulty}-level learner.
 
-Each question must have exactly four options: A, B, C, and D.
+Return ONLY valid JSON.
 
-Do not reveal the correct answers immediately after each question.
+Do not include markdown.
+Do not include ```json.
+Do not include any text before or after the JSON.
 
-After all five questions, provide a separate section titled:
-Answer Key
+Use exactly this structure:
 
-Include the correct answer and a short explanation for each question.
+{{
+  "questions": [
+    {{
+      "question": "Question text",
+      "options": [
+        "Option A",
+        "Option B",
+        "Option C",
+        "Option D"
+      ],
+      "correct_answer": 0,
+      "explanation": "Short explanation of the correct answer"
+    }}
+  ]
+}}
+
+Requirements:
+
+1. Generate exactly 5 questions.
+2. Each question must have exactly 4 options.
+3. correct_answer must be an integer from 0 to 3.
+4. correct_answer represents the index of the correct option.
+5. Keep explanations concise and educational.
+6. Questions must match the learner's difficulty level.
 """
 
 
-def ask_anything_prompt(topic, difficulty):
+def ask_anything_prompt(topic, difficulty, question):
     return f"""
 You are a helpful and accurate AI tutor.
 
 The learner is studying: {topic}.
 Difficulty level: {difficulty}.
 
-Answer the learner's request clearly and at the appropriate difficulty level.
+Learner's Question:
+{question}
+
+Answer the learner's specific question clearly and at the appropriate
+difficulty level.
 
 Use examples when they improve understanding.
-If you are uncertain about factual information, clearly state the uncertainty.
+
+If the learner's question is unrelated to the selected learning topic,
+politely tell the learner and guide them back to the topic.
+
+If you are uncertain about factual information,
+clearly state the uncertainty.
 """
 
 
